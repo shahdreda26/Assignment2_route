@@ -61,15 +61,11 @@ abs(__filename)
 
 //  Q7
 
-function join(p1,p2,p3) {
-     console.log(paths.join(p1,p2,p3))
+function join(...p) {
+     console.log(paths.join(...p))
  }
 
-let pa1 = "src"
-let pa2 = "components"
-let pa3 = "App.js"
-
-join(pa1,pa2,pa3)
+join("src", "components","App.js")
 
 //  Q8
 
@@ -96,22 +92,28 @@ const fs = require("fs")
 
 function remove(file) {
     fs.unlink(file,(err)=>
-        {
-            console.log("The " + paths.basename(file) + " is deleted")
+        {if(err){
+            console.log(err)
+        }else{
+            console.log("The " + paths.basename(file) + " is deleted")}
         })
 }
 
-let g = "C:/Users/Leader Tech/Downloads/Assignment.pdf"
+let g = "C:/Users/Leader Tech/Downloads/Assignment2.pdf"
 remove(g)
 
 //  Q11
 
-// function cre(file) {
-//     let fille = fs.mkdirSync(file)
-//     console.log("Add success --> "+file)
-// }
-// let c = "D:/Route/Assignment3"
-// cre(c)
+function cre(file) {
+    try{
+    let fille = fs.mkdirSync(file)
+    console.log("Add success --> "+file)}
+    catch{
+        console.log("already exist")
+    }
+}
+let c = "D:/Route/Assignment3"
+cre(c)
 
 //  Q12
 
