@@ -178,5 +178,6 @@ const os = require('os')
 function plat() {
     console.log("platform --> "+os.platform())
     console.log('CPU architecture --> '+os.arch())
+
 }
 plat()
